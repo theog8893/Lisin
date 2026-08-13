@@ -51,7 +51,7 @@ const SERVICES = [{
   title: 'Sales',
   problem: 'Sales team spends too much time updating CRM instead of selling.',
   solution: 'We automate follow-ups, lead qualification and pipeline management.',
-  href: '/leadership'
+  href: '/sales'
 }];
 const APPROACH = [{
   n: '01',
@@ -165,6 +165,20 @@ function Reveal({
         </motion.div>;
 }
 const HomePage = () => {
+  useEffect(() => {
+    if (window.location.hash === '#contact') {
+      const scrollToContact = () => {
+        const contactSection = document.getElementById('contact');
+        if (contactSection) {
+          contactSection.scrollIntoView({ behavior: 'smooth', block: 'start' });
+        }
+      };
+
+      requestAnimationFrame(scrollToContact);
+      setTimeout(scrollToContact, 150);
+    }
+  }, []);
+
   return <div id="top" className="min-h-screen bg-background text-foreground antialiased">
             <Navbar />
 

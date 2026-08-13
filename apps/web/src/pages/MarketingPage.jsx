@@ -101,10 +101,10 @@ export default function MarketingPage() {
             {/* Action Buttons */}
             <div className="pt-2 flex flex-wrap items-center gap-4">
               <button
-                onClick={() => setDemoOpen(true)}
+                onClick={() => window.location.href = '/#contact'}
                 className="inline-flex items-center justify-center gap-2 rounded-xl bg-blue-600 px-6 py-3.5 text-base font-semibold text-white shadow-lg shadow-blue-600/25 hover:bg-blue-700 transition-all active:scale-[0.98]"
               >
-                Book a Demo <ArrowRight className="h-4 w-4" />
+                Connect Now <ArrowRight className="h-4 w-4" />
               </button>
 
               <button
