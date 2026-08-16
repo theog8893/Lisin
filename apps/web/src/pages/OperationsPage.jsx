@@ -17,7 +17,8 @@ import {
   TrendingUp,
   CheckCircle2,
   AlertCircle,
-  Check
+  Check,
+  ArrowLeft
 } from 'lucide-react';
 import Navbar from '../components/Navbar';
 import BrandLogosBar from '../components/BrandLogosBar';
@@ -57,6 +58,46 @@ export default function OperationsPage() {
     { m: '2', h: 220 },
     { m: '3', h: 290 },
     { m: '4', h: 356 },
+  ];
+
+  const caseStudyData = [
+    { month: 'Month 1', before: 28, after: 32 },
+    { month: 'Month 2', before: 35, after: 42 },
+    { month: 'Month 3', before: 43, after: 54 },
+    { month: 'Month 4', before: 50, after: 68 },
+    { month: 'Month 5', before: 61, after: 79 },
+    { month: 'Month 6', before: 66, after: 88 },
+  ];
+
+  const testimonials = [
+    {
+      quote: 'YourBrand helped us automate complex workflows and save countless hours every week.',
+      name: 'Sarah Johnson',
+      title: 'Head of Operations, Acme Corp',
+      initials: 'SJ',
+      accent: 'bg-violet-100 text-violet-700',
+    },
+    {
+      quote: 'Our process efficiency improved dramatically. Visibility and automation are now seamless.',
+      name: 'Michael Lee',
+      title: 'Operations Manager, TechWave',
+      initials: 'ML',
+      accent: 'bg-sky-100 text-sky-700',
+    },
+    {
+      quote: 'With YourBrand, we have better control, fewer errors and happier teams across the business.',
+      name: 'Priya Sharma',
+      title: 'Director of Operations, InnovateX',
+      initials: 'PS',
+      accent: 'bg-amber-100 text-amber-700',
+    },
+    {
+      quote: 'Implementation was smooth and the impact on productivity was immediate.',
+      name: 'David Kim',
+      title: 'Operations Lead, Globalify',
+      initials: 'DK',
+      accent: 'bg-emerald-100 text-emerald-700',
+    },
   ];
 
   return (
@@ -122,7 +163,7 @@ export default function OperationsPage() {
               <div className="flex rounded-2xl border border-slate-100 bg-slate-50/50 overflow-hidden min-h-[540px]">
                 
                 {/* Dashboard Left Sidebar */}
-                <div className="w-44 border-r border-slate-200/60 bg-white p-3 flex flex-col gap-1.5 shrink-0 hidden sm:flex">
+                <div className="hidden w-44 border-r border-slate-200/60 bg-white p-3 sm:flex sm:flex-col gap-1.5 shrink-0">
                   <div className="flex items-center gap-2 px-2 py-1.5 text-blue-600 font-bold text-sm mb-2">
                     <Workflow className="h-4 w-4" /> Operations
                   </div>
@@ -395,6 +436,120 @@ export default function OperationsPage() {
               </div>
             </div>
 
+          </div>
+        </div>
+      </section>
+
+      <section className="py-12 bg-white">
+        <div className="max-w-7xl mx-auto px-6 lg:px-8">
+          <div className="rounded-[28px] border border-slate-200 bg-white p-6 md:p-8 shadow-[0_12px_40px_rgba(15,23,42,0.04)]">
+            <div className="grid grid-cols-1 xl:grid-cols-[38%_62%] gap-8 items-center">
+              <div className="xl:pr-4">
+                <span className="inline-flex items-center rounded-full border border-blue-200 bg-blue-50 px-3 py-1 text-[11px] font-bold uppercase tracking-[0.18em] text-blue-700">
+                  Case Study
+                </span>
+                <h2 className="mt-4 text-3xl md:text-4xl font-extrabold leading-tight text-slate-900 font-display">
+                  How Globalify streamlined operations and reduced process time by 45%
+                </h2>
+                <p className="mt-4 text-lg text-slate-600 leading-relaxed">
+                  By automating key workflows with YourBrand, Globalify reduced manual work, improved visibility and accelerated operational efficiency across teams.
+                </p>
+
+                <div className="mt-8 grid grid-cols-3 gap-4">
+                  <div>
+                    <div className="text-4xl font-extrabold text-blue-700 font-display">45%</div>
+                    <div className="mt-2 text-sm text-slate-500">Reduction in Process Time</div>
+                  </div>
+                  <div>
+                    <div className="text-4xl font-extrabold text-slate-900 font-display">32%</div>
+                    <div className="mt-2 text-sm text-slate-500">Increase in Operational Efficiency</div>
+                  </div>
+                  <div>
+                    <div className="text-4xl font-extrabold text-slate-900 font-display">18 hrs</div>
+                    <div className="mt-2 text-sm text-slate-500">Saved per Week by Operations Team</div>
+                  </div>
+                </div>
+
+                <button className="mt-8 inline-flex items-center gap-2 rounded-xl border border-slate-200 bg-white px-4 py-2.5 text-sm font-semibold text-slate-800 hover:bg-slate-50 transition-colors">
+                  Read full case study
+                  <ArrowRight className="h-4 w-4" />
+                </button>
+              </div>
+
+              <div className="rounded-3xl border border-slate-200 bg-slate-50 p-4 sm:p-5">
+                <div className="flex items-center justify-between gap-3 pb-3">
+                  <div className="flex items-center gap-2 text-xs font-semibold text-slate-500">
+                    <span className="inline-flex items-center gap-1.5">
+                      <span className="h-2.5 w-2.5 rounded-full bg-slate-400" />
+                      Before YourBrand
+                    </span>
+                  </div>
+                  <div className="flex items-center gap-2 text-xs font-semibold text-slate-500">
+                    <span className="inline-flex items-center gap-1.5">
+                      <span className="h-2.5 w-2.5 rounded-full bg-blue-500" />
+                      After YourBrand
+                    </span>
+                  </div>
+                </div>
+
+                <div className="h-72 w-full">
+                  <ResponsiveContainer width="100%" height="100%">
+                    <LineChart data={caseStudyData} margin={{ top: 10, right: 10, left: -15, bottom: 0 }}>
+                      <Line type="monotone" dataKey="before" stroke="#cbd5e1" strokeWidth={3} dot={{ r: 3, fill: '#cbd5e1' }} activeDot={{ r: 5 }} />
+                      <Line type="monotone" dataKey="after" stroke="#2563EB" strokeWidth={3} dot={{ r: 3, fill: '#2563EB' }} activeDot={{ r: 5 }} />
+                    </LineChart>
+                  </ResponsiveContainer>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section className="py-12 bg-slate-50/80">
+        <div className="max-w-7xl mx-auto px-6 lg:px-8">
+          <div className="mb-8 text-center">
+            <span className="inline-flex items-center rounded-full border border-slate-200 bg-white px-3 py-1 text-[11px] font-bold uppercase tracking-[0.18em] text-slate-600">
+              Testimonials
+            </span>
+            <h2 className="mt-4 text-3xl md:text-4xl font-extrabold text-slate-900 font-display">
+              Loved by Operations Teams Worldwide
+            </h2>
+            <p className="mt-3 text-lg text-slate-600">
+              Join 500+ operations teams already achieving more with YourBrand.
+            </p>
+          </div>
+
+          <div className="relative">
+            <div className="hidden sm:flex absolute left-0 top-1/2 -translate-y-1/2 z-10">
+              <button className="grid h-10 w-10 place-items-center rounded-full border border-slate-200 bg-white text-slate-600 hover:bg-slate-50 transition-colors">
+                <ArrowLeft className="h-4 w-4" />
+              </button>
+            </div>
+            <div className="hidden sm:flex absolute right-0 top-1/2 -translate-y-1/2 z-10">
+              <button className="grid h-10 w-10 place-items-center rounded-full border border-slate-200 bg-white text-slate-600 hover:bg-slate-50 transition-colors">
+                <ArrowRight className="h-4 w-4" />
+              </button>
+            </div>
+
+            <div className="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-4 gap-6 px-0 sm:px-10">
+              {testimonials.map((testimonial) => (
+                <div key={testimonial.name} className="rounded-2xl border border-slate-200 bg-white p-5 shadow-[0_8px_24px_rgba(15,23,42,0.03)]">
+                  <div className="flex items-start gap-3">
+                    <div className={`grid h-12 w-12 place-items-center rounded-full text-sm font-bold ${testimonial.accent}`}>
+                      {testimonial.initials}
+                    </div>
+                    <div className="text-left">
+                      <div className="font-semibold text-slate-900">{testimonial.name}</div>
+                      <div className="text-xs text-slate-500">{testimonial.title}</div>
+                    </div>
+                  </div>
+                  <p className="mt-4 text-base leading-relaxed text-slate-600">
+                    “{testimonial.quote}”
+                  </p>
+                </div>
+              ))}
+            </div>
           </div>
         </div>
       </section>

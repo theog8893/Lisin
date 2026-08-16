@@ -15,8 +15,16 @@ import {
   Target, 
   Settings, 
   Check,
-  Sparkles
+  Sparkles,
+  ArrowLeft
 } from 'lucide-react';
+import {
+  ResponsiveContainer,
+  LineChart,
+  Line,
+  XAxis,
+  YAxis,
+} from 'recharts';
 import Navbar from '../components/Navbar';
 import BrandLogosBar from '../components/BrandLogosBar';
 import DemoModal from '../components/DemoModal';
@@ -24,6 +32,46 @@ import { Link } from 'react-router-dom';
 
 export default function LeadershipPage() {
   const [demoOpen, setDemoOpen] = useState(false);
+
+  const caseStudyData = [
+    { month: 'Month 1', before: 18, after: 22 },
+    { month: 'Month 2', before: 26, after: 31 },
+    { month: 'Month 3', before: 33, after: 42 },
+    { month: 'Month 4', before: 41, after: 55 },
+    { month: 'Month 5', before: 48, after: 67 },
+    { month: 'Month 6', before: 54, after: 78 },
+  ];
+
+  const testimonials = [
+    {
+      quote: 'YourBrand gives us the clarity we need to align team goals and execute with confidence.',
+      name: 'Sarah Johnson',
+      title: 'VP of Strategy, Acme Corp',
+      initials: 'SJ',
+      accent: 'bg-violet-100 text-violet-700',
+    },
+    {
+      quote: 'The real-time insights help us make better decisions and stay focused on what drives impact.',
+      name: 'Michael Lee',
+      title: 'COO, TechWave',
+      initials: 'ML',
+      accent: 'bg-sky-100 text-sky-700',
+    },
+    {
+      quote: 'We’ve seen a significant improvement in goal achievement and team accountability.',
+      name: 'Priya Sharma',
+      title: 'CEO, InnovateX',
+      initials: 'PS',
+      accent: 'bg-amber-100 text-amber-700',
+    },
+    {
+      quote: 'YourBrand has become essential to how we lead, measure, and scale our organization.',
+      name: 'David Kim',
+      title: 'VP of Operations, Globalify',
+      initials: 'DK',
+      accent: 'bg-emerald-100 text-emerald-700',
+    },
+  ];
 
   return (
     <div className="min-h-screen bg-slate-50/50 text-slate-900 font-sans antialiased selection:bg-blue-500 selection:text-white">
@@ -88,7 +136,7 @@ export default function LeadershipPage() {
               <div className="flex rounded-2xl border border-slate-100 bg-slate-50/50 overflow-hidden min-h-[540px]">
                 
                 {/* Dashboard Left Sidebar */}
-                <div className="w-44 border-r border-slate-200/60 bg-white p-3 flex flex-col gap-1.5 shrink-0 hidden sm:flex">
+                <div className="hidden w-44 border-r border-slate-200/60 bg-white p-3 sm:flex sm:flex-col gap-1.5 shrink-0">
                   <div className="grid h-8 w-8 place-items-center rounded-lg bg-blue-50 text-blue-600 mb-2">
                     <Users className="h-4 w-4" />
                   </div>
@@ -263,6 +311,122 @@ export default function LeadershipPage() {
               </div>
             </div>
 
+          </div>
+        </div>
+      </section>
+
+      <section className="py-12 bg-white">
+        <div className="max-w-7xl mx-auto px-6 lg:px-8">
+          <div className="rounded-[28px] border border-slate-200 bg-white p-6 md:p-8 shadow-[0_12px_40px_rgba(15,23,42,0.04)]">
+            <div className="grid grid-cols-1 xl:grid-cols-[38%_62%] gap-8 items-center">
+              <div className="xl:pr-4">
+                <span className="inline-flex items-center rounded-full border border-violet-200 bg-violet-50 px-3 py-1 text-[11px] font-bold uppercase tracking-[0.18em] text-violet-700">
+                  Case Study
+                </span>
+                <h2 className="mt-4 text-3xl md:text-4xl font-extrabold leading-tight text-slate-900 font-display">
+                  How InnovateX improved team performance by 38%
+                </h2>
+                <p className="mt-4 text-lg text-slate-600 leading-relaxed">
+                  By aligning teams around OKRs and using real-time insights with YourBrand, InnovateX improved execution and delivered stronger business outcomes.
+                </p>
+
+                <div className="mt-8 grid grid-cols-3 gap-4">
+                  <div>
+                    <div className="text-4xl font-extrabold text-violet-700 font-display">38%</div>
+                    <div className="mt-2 text-sm text-slate-500">Increase in Team Performance</div>
+                  </div>
+                  <div>
+                    <div className="text-4xl font-extrabold text-slate-900 font-display">27%</div>
+                    <div className="mt-2 text-sm text-slate-500">Higher Goal Achievement</div>
+                  </div>
+                  <div>
+                    <div className="text-4xl font-extrabold text-slate-900 font-display">16%</div>
+                    <div className="mt-2 text-sm text-slate-500">Improvement in Team Engagement</div>
+                  </div>
+                </div>
+
+                <button className="mt-8 inline-flex items-center gap-2 rounded-xl border border-slate-200 bg-white px-4 py-2.5 text-sm font-semibold text-slate-800 hover:bg-slate-50 transition-colors">
+                  Read full case study
+                  <ArrowRight className="h-4 w-4" />
+                </button>
+              </div>
+
+              <div className="rounded-3xl border border-slate-200 bg-slate-50 p-4 sm:p-5">
+                <div className="flex items-center justify-between gap-3 pb-3">
+                  <div className="flex items-center gap-2 text-xs font-semibold text-slate-500">
+                    <span className="inline-flex items-center gap-1.5">
+                      <span className="h-2.5 w-2.5 rounded-full bg-slate-400" />
+                      Before YourBrand
+                    </span>
+                  </div>
+                  <div className="flex items-center gap-2 text-xs font-semibold text-slate-500">
+                    <span className="inline-flex items-center gap-1.5">
+                      <span className="h-2.5 w-2.5 rounded-full bg-violet-500" />
+                      After YourBrand
+                    </span>
+                  </div>
+                </div>
+
+                <div className="h-72 w-full">
+                  <ResponsiveContainer width="100%" height="100%">
+                    <LineChart data={caseStudyData} margin={{ top: 10, right: 10, left: -15, bottom: 0 }}>
+                      <XAxis dataKey="month" tick={{ fontSize: 10, fill: '#64748b' }} axisLine={false} tickLine={false} />
+                      <YAxis tick={{ fontSize: 10, fill: '#64748b' }} axisLine={false} tickLine={false} domain={[0, 100]} />
+                      <Line type="monotone" dataKey="before" stroke="#cbd5e1" strokeWidth={3} dot={{ r: 3, fill: '#cbd5e1' }} activeDot={{ r: 5 }} />
+                      <Line type="monotone" dataKey="after" stroke="#8b5cf6" strokeWidth={3} dot={{ r: 3, fill: '#8b5cf6' }} activeDot={{ r: 5 }} />
+                    </LineChart>
+                  </ResponsiveContainer>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section className="py-12 bg-slate-50/80">
+        <div className="max-w-7xl mx-auto px-6 lg:px-8">
+          <div className="mb-8 text-center">
+            <span className="inline-flex items-center rounded-full border border-slate-200 bg-white px-3 py-1 text-[11px] font-bold uppercase tracking-[0.18em] text-slate-600">
+              Testimonials
+            </span>
+            <h2 className="mt-4 text-3xl md:text-4xl font-extrabold text-slate-900 font-display">
+              Loved by Leadership Teams Worldwide
+            </h2>
+            <p className="mt-3 text-lg text-slate-600">
+              Join 500+ leaders teams already achieving more with YourBrand.
+            </p>
+          </div>
+
+          <div className="relative">
+            <div className="hidden sm:flex absolute left-0 top-1/2 -translate-y-1/2 z-10">
+              <button className="grid h-10 w-10 place-items-center rounded-full border border-slate-200 bg-white text-slate-600 hover:bg-slate-50 transition-colors">
+                <ArrowLeft className="h-4 w-4" />
+              </button>
+            </div>
+            <div className="hidden sm:flex absolute right-0 top-1/2 -translate-y-1/2 z-10">
+              <button className="grid h-10 w-10 place-items-center rounded-full border border-slate-200 bg-white text-slate-600 hover:bg-slate-50 transition-colors">
+                <ArrowRight className="h-4 w-4" />
+              </button>
+            </div>
+
+            <div className="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-4 gap-6 px-0 sm:px-10">
+              {testimonials.map((testimonial) => (
+                <div key={testimonial.name} className="rounded-2xl border border-slate-200 bg-white p-5 shadow-[0_8px_24px_rgba(15,23,42,0.03)]">
+                  <div className="flex items-start gap-3">
+                    <div className={`grid h-12 w-12 place-items-center rounded-full text-sm font-bold ${testimonial.accent}`}>
+                      {testimonial.initials}
+                    </div>
+                    <div className="text-left">
+                      <div className="font-semibold text-slate-900">{testimonial.name}</div>
+                      <div className="text-xs text-slate-500">{testimonial.title}</div>
+                    </div>
+                  </div>
+                  <p className="mt-4 text-base leading-relaxed text-slate-600">
+                    “{testimonial.quote}”
+                  </p>
+                </div>
+              ))}
+            </div>
           </div>
         </div>
       </section>

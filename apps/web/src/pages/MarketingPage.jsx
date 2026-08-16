@@ -15,7 +15,8 @@ import {
   Calendar, 
   Globe, 
   ChevronDown,
-  ArrowUpRight
+  ArrowUpRight,
+  ArrowLeft
 } from 'lucide-react';
 import Navbar from '../components/Navbar';
 import BrandLogosBar from '../components/BrandLogosBar';
@@ -29,7 +30,10 @@ import {
   Tooltip, 
   PieChart, 
   Pie, 
-  Cell 
+  Cell,
+  LineChart,
+  Line,
+  CartesianGrid
 } from 'recharts';
 
 export default function MarketingPage() {
@@ -68,6 +72,48 @@ export default function MarketingPage() {
     { name: 'Product Launch', status: 'Active', statusColor: 'bg-emerald-50 text-emerald-600 border-emerald-200', roi: 'ROI 3.21x' },
     { name: 'Webinar Invite', status: 'Paused', statusColor: 'bg-amber-50 text-amber-600 border-amber-200', roi: 'ROI 2.89x' },
     { name: 'Retargeting Q2', status: 'Active', statusColor: 'bg-emerald-50 text-emerald-600 border-emerald-200', roi: 'ROI 2.34x' },
+  ];
+
+  const caseStudyData = [
+    { week: 'Week 1', before: 1200, after: 1400 },
+    { week: 'Week 2', before: 1500, after: 1750 },
+    { week: 'Week 3', before: 1800, after: 2400 },
+    { week: 'Week 4', before: 2100, after: 3100 },
+    { week: 'Week 5', before: 2500, after: 4200 },
+    { week: 'Week 6', before: 3000, after: 5200 },
+    { week: 'Week 7', before: 3400, after: 6900 },
+    { week: 'Week 8', before: 3800, after: 8200 },
+  ];
+
+  const testimonials = [
+    {
+      quote: 'YourBrand has completely transformed the way we run campaigns. Our leads have increased 2.3x and our reporting is now effortless.',
+      name: 'Jessica Lee',
+      title: 'Marketing Manager, Acme Corp',
+      initials: 'JL',
+      accent: 'bg-violet-100 text-violet-700',
+    },
+    {
+      quote: 'The automation and insights help us save time and focus on what matters most—growing our business and improving campaign performance.',
+      name: 'Michael Chen',
+      title: 'Growth Lead, TechWave',
+      initials: 'MC',
+      accent: 'bg-sky-100 text-sky-700',
+    },
+    {
+      quote: 'From lead capture to analysis, YourBrand gives us everything we need in one platform. It has simplified how we optimize acquisition.',
+      name: 'Priya Sharma',
+      title: 'Head of Marketing, InnovateX',
+      initials: 'PS',
+      accent: 'bg-amber-100 text-amber-700',
+    },
+    {
+      quote: 'Our campaign performance improved significantly. The team can now make better strategic decisions with real-time dashboards.',
+      name: 'David Kim',
+      title: 'Marketing Director, Globalify',
+      initials: 'DK',
+      accent: 'bg-emerald-100 text-emerald-700',
+    },
   ];
 
   return (
@@ -354,49 +400,155 @@ export default function MarketingPage() {
       </section>
 
       {/* 3 Horizontal Feature Cards Below Hero */}
-      <section className="py-12 bg-white border-t border-slate-100">
+      <section className="py-12 bg-slate-50/60 border-t border-slate-100">
         <div className="max-w-7xl mx-auto px-6 lg:px-8">
           <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
-            
-            {/* Card 1 */}
             <div className="flex items-start gap-4 rounded-2xl border border-slate-200/70 bg-white p-6 shadow-xs hover:border-blue-200 hover:shadow-md transition-all">
-              <div className="grid h-12 w-12 shrink-0 place-items-center rounded-2xl bg-blue-50 text-blue-600">
-                <PieIcon className="h-6 w-6" />
+              <div className="grid h-12 w-12 shrink-0 place-items-center rounded-2xl bg-violet-50 text-violet-600">
+                <Target className="h-6 w-6" />
               </div>
               <div className="space-y-1.5">
-                <h3 className="text-base font-bold text-slate-900 font-display">Attribution That Shows Impact</h3>
+                <h3 className="text-base font-bold text-slate-900 font-display">Run Smarter Campaigns</h3>
                 <p className="text-sm text-slate-500 leading-relaxed">
-                  Track every touchpoint and see which channels drive real conversions.
+                  Create and manage multi-channel campaigns that deliver results across every funnel stage.
                 </p>
               </div>
             </div>
 
-            {/* Card 2 */}
             <div className="flex items-start gap-4 rounded-2xl border border-slate-200/70 bg-white p-6 shadow-xs hover:border-blue-200 hover:shadow-md transition-all">
               <div className="grid h-12 w-12 shrink-0 place-items-center rounded-2xl bg-blue-50 text-blue-600">
+                <Users className="h-6 w-6" />
+              </div>
+              <div className="space-y-1.5">
+                <h3 className="text-base font-bold text-slate-900 font-display">Capture More Leads</h3>
+                <p className="text-sm text-slate-500 leading-relaxed">
+                  Attract high-quality leads and nurture them with personalized journeys that convert faster.
+                </p>
+              </div>
+            </div>
+
+            <div className="flex items-start gap-4 rounded-2xl border border-slate-200/70 bg-white p-6 shadow-xs hover:border-blue-200 hover:shadow-md transition-all">
+              <div className="grid h-12 w-12 shrink-0 place-items-center rounded-2xl bg-emerald-50 text-emerald-600">
                 <BarChart3 className="h-6 w-6" />
               </div>
               <div className="space-y-1.5">
-                <h3 className="text-base font-bold text-slate-900 font-display">Automated Reporting</h3>
+                <h3 className="text-base font-bold text-slate-900 font-display">Measure What Matters</h3>
                 <p className="text-sm text-slate-500 leading-relaxed">
-                  Save hours with automated reports that keep stakeholders in the loop.
+                  Track performance and ROI with powerful analytics that give marketing teams clarity.
                 </p>
               </div>
             </div>
+          </div>
+        </div>
+      </section>
 
-            {/* Card 3 */}
-            <div className="flex items-start gap-4 rounded-2xl border border-slate-200/70 bg-white p-6 shadow-xs hover:border-blue-200 hover:shadow-md transition-all">
-              <div className="grid h-12 w-12 shrink-0 place-items-center rounded-2xl bg-blue-50 text-blue-600">
-                <TrendingUp className="h-6 w-6" />
-              </div>
-              <div className="space-y-1.5">
-                <h3 className="text-base font-bold text-slate-900 font-display">Optimize Campaigns</h3>
-                <p className="text-sm text-slate-500 leading-relaxed">
-                  Use real-time insights to double down on what works and cut what doesn't.
+      <section className="py-12 bg-white">
+        <div className="max-w-7xl mx-auto px-6 lg:px-8">
+          <div className="rounded-[28px] border border-slate-200 bg-white p-6 md:p-8 shadow-[0_12px_40px_rgba(15,23,42,0.04)]">
+            <div className="flex flex-col xl:flex-row xl:items-center gap-8">
+              <div className="xl:w-[38%]">
+                <span className="inline-flex items-center rounded-full border border-violet-200 bg-violet-50 px-3 py-1 text-[11px] font-bold uppercase tracking-[0.18em] text-violet-700">
+                  Case Study
+                </span>
+                <h2 className="mt-4 text-3xl md:text-4xl font-extrabold leading-tight text-slate-900 font-display">
+                  How TechWave Increased Leads by 142% with YourBrand
+                </h2>
+                <p className="mt-4 text-lg text-slate-600 leading-relaxed">
+                  TechWave used YourBrand to streamline their campaigns, automate lead nurturing, and optimize performance across channels.
                 </p>
+
+                <div className="mt-8 grid grid-cols-3 gap-4">
+                  <div>
+                    <div className="text-4xl font-extrabold text-violet-700 font-display">142%</div>
+                    <div className="mt-2 text-sm text-slate-500">Increase in Leads</div>
+                  </div>
+                  <div>
+                    <div className="text-4xl font-extrabold text-slate-900 font-display">62%</div>
+                    <div className="mt-2 text-sm text-slate-500">Lower Cost per Lead</div>
+                  </div>
+                  <div>
+                    <div className="text-4xl font-extrabold text-slate-900 font-display">3.6x</div>
+                    <div className="mt-2 text-sm text-slate-500">ROI Improvement</div>
+                  </div>
+                </div>
+
+                <button className="mt-8 inline-flex items-center gap-2 rounded-xl border border-slate-200 bg-white px-4 py-2.5 text-sm font-semibold text-slate-800 hover:bg-slate-50 transition-colors">
+                  Read Full Case Study
+                  <ArrowRight className="h-4 w-4" />
+                </button>
+              </div>
+
+              <div className="xl:flex-1">
+                <div className="rounded-3xl border border-slate-200 bg-slate-50 p-4 sm:p-5">
+                  <div className="flex items-center justify-between gap-3 pb-3">
+                    <div className="flex items-center gap-2 text-xs font-semibold text-slate-500">
+                      <span className="inline-flex items-center gap-1.5">
+                        <span className="h-2.5 w-2.5 rounded-full bg-violet-500" />
+                        Before YourBrand
+                      </span>
+                    </div>
+                    <div className="flex items-center gap-2 text-xs font-semibold text-slate-500">
+                      <span className="inline-flex items-center gap-1.5">
+                        <span className="h-2.5 w-2.5 rounded-full bg-blue-500" />
+                        After YourBrand
+                      </span>
+                    </div>
+                  </div>
+
+                  <div className="h-72 w-full">
+                    <ResponsiveContainer width="100%" height="100%">
+                      <LineChart data={caseStudyData} margin={{ top: 10, right: 10, left: -15, bottom: 0 }}>
+                        <CartesianGrid vertical={false} stroke="#e2e8f0" strokeDasharray="3 3" />
+                        <XAxis dataKey="week" tick={{ fontSize: 10, fill: '#64748b' }} axisLine={false} tickLine={false} />
+                        <YAxis tick={{ fontSize: 10, fill: '#64748b' }} axisLine={false} tickLine={false} domain={[0, 9000]} />
+                        <Tooltip
+                          contentStyle={{ borderRadius: 12, border: '1px solid #e2e8f0', boxShadow: '0 10px 25px rgba(15,23,42,0.08)' }}
+                        />
+                        <Line type="monotone" dataKey="before" stroke="#cbd5e1" strokeWidth={3} dot={{ r: 3, fill: '#cbd5e1' }} activeDot={{ r: 5 }} />
+                        <Line type="monotone" dataKey="after" stroke="#7c3aed" strokeWidth={3} dot={{ r: 3, fill: '#7c3aed' }} activeDot={{ r: 5 }} />
+                      </LineChart>
+                    </ResponsiveContainer>
+                  </div>
+                </div>
               </div>
             </div>
+          </div>
+        </div>
+      </section>
 
+      <section className="py-12 bg-slate-50/80">
+        <div className="max-w-7xl mx-auto px-6 lg:px-8">
+          <div className="flex items-end justify-between gap-4 mb-8">
+            <div>
+              <h2 className="text-3xl md:text-4xl font-extrabold text-slate-900 font-display">Loved by Marketing Teams Worldwide</h2>
+            </div>
+            <div className="hidden sm:flex items-center gap-3">
+              <button className="grid h-10 w-10 place-items-center rounded-full border border-slate-200 bg-white text-slate-600 hover:bg-slate-100 transition-colors">
+                <ArrowLeft className="h-4 w-4" />
+              </button>
+              <button className="grid h-10 w-10 place-items-center rounded-full border border-slate-200 bg-white text-slate-600 hover:bg-slate-100 transition-colors">
+                <ArrowRight className="h-4 w-4" />
+              </button>
+            </div>
+          </div>
+
+          <div className="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-4 gap-6">
+            {testimonials.map((testimonial) => (
+              <div key={testimonial.name} className="rounded-2xl border border-slate-200 bg-white p-5 shadow-[0_8px_24px_rgba(15,23,42,0.03)]">
+                <div className="flex items-center gap-3">
+                  <div className={`grid h-12 w-12 place-items-center rounded-full text-sm font-bold ${testimonial.accent}`}>
+                    {testimonial.initials}
+                  </div>
+                  <div className="text-xs text-slate-500">
+                    <div className="font-semibold text-slate-900">{testimonial.name}</div>
+                    <div>{testimonial.title}</div>
+                  </div>
+                </div>
+                <p className="mt-4 text-base leading-relaxed text-slate-600">
+                  “{testimonial.quote}”
+                </p>
+              </div>
+            ))}
           </div>
         </div>
       </section>
